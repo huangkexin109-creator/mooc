@@ -1,0 +1,7 @@
+{
+  "name": "MOOC网课平台",
+  "description": "移动端碎片化学习网课平台，支持课程学习、进度同步、离线缓存与个人中心管理。",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

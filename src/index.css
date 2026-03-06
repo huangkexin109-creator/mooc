@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3B82F6; /* Light Blue */
+  --color-secondary: #F3F4F6; /* Light Gray */
+  --color-accent: #FEFCE8; /* Rice White / Cream */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-secondary text-slate-900 antialiased overflow-x-hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom scrollbar for mobile feel */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile container constraints */
+.mobile-container {
+  @apply max-w-md mx-auto min-h-screen bg-white shadow-xl relative flex flex-col overflow-hidden;
+}
+
+/* Ensure fixed elements stay within the container on desktop */
+.fixed-in-container {
+  @apply fixed max-w-md mx-auto left-0 right-0;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  @apply absolute inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-end sm:items-center justify-center p-4;
+}
+
+.modal-content {
+  @apply bg-white w-full max-w-sm rounded-t-[32px] sm:rounded-[32px] p-6 shadow-2xl;
+}
